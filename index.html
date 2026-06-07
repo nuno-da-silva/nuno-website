@@ -74,73 +74,44 @@
 
     /* ── HERO ── */
     .hero {
-      display: grid;
-      grid-template-columns: 42% 1fr;
-      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      min-height: 80vh;
+      padding: 5rem 7vw 4rem;
       overflow: hidden;
+      position: relative;
     }
     .hero-photo-col {
-      position: relative;
-      background: var(--ink);
-      overflow: hidden;
+      flex-shrink: 0;
+      margin-right: 3.5rem;
     }
     .hero-photo-col img {
-      width: 100%;
-      height: 100%;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
       object-fit: cover;
       object-position: center 15%;
       display: block;
-      transition: transform 8s ease;
+      border: 3px solid var(--sand);
+      box-shadow: 0 0 0 6px var(--cream);
     }
-    .hero-photo-col:hover img { transform: scale(1.03); }
-    .hero-photo-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to right, transparent 60%, var(--light) 100%),
-        linear-gradient(to top, rgba(19,32,44,.6) 0%, transparent 50%);
-    }
-    .ph-ribbon {
-      position: absolute;
-      top: 0; right: 0;
-      height: 100%;
-      width: 44px;
-      background: var(--tile);
+    .hero-photo-overlay { display: none; }
+    .ph-ribbon { display: none; }
+    .ph-location-badge {
       display: flex;
       align-items: center;
+      gap: .5rem;
+      margin-top: .9rem;
       justify-content: center;
     }
-    .ph-ribbon span {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: .75rem;
-      font-weight: 600;
-      letter-spacing: .35em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.55);
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-    }
-    .ph-location-badge {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 2rem;
-      display: flex;
-      align-items: center;
-      gap: .8rem;
-      background: rgba(19,32,44,.78);
-      backdrop-filter: blur(10px);
-      padding: .75rem 1.2rem;
-      border-left: 3px solid var(--gold);
-    }
-    .ph-location-badge .flag { font-size: 1.3rem; }
-    .ph-location-badge .loc-city { font-size: .85rem; font-weight: 700; color: #fff; }
-    .ph-location-badge .loc-sub { font-size: .65rem; color: rgba(255,255,255,.5); letter-spacing: .1em; text-transform: uppercase; }
+    .ph-location-badge .flag { font-size: 1rem; }
+    .ph-location-badge .loc-city { font-size: .72rem; font-weight: 700; color: var(--ink); }
+    .ph-location-badge .loc-sub { display: none; }
 
     .hero-content {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 5rem 6vw 4rem;
       position: relative;
     }
     .eyebrow {
